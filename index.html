@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOCK Tool</title>
+
+  <!-- Google Font: Inter for clean, modern One UI-inspired legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS for responsive utility-first layout and styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            oneui: {
+              blue: '#0381FE',
+              surface: '#F7F8FA',
+              border: '#E6E8EC',
+              ink: '#111317',
+              muted: '#6B7280',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Minimal CSS section for crisp font rendering, touch behavior, and One UI tactile motion -->
+  <style>
+    html,
+    body {
+      background-color: #ffffff;
+      color: #111317;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Smooth Samsung One UI press physics for launcher buttons */
+    .oneui-tile {
+      transition:
+        background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .oneui-tile:active {
+      transform: scale(0.985);
+    }
+
+    /* Toast entrance/exit state transitions */
+    .oneui-toast {
+      transition:
+        opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="bg-white min-h-screen w-full flex items-center justify-center p-4 sm:p-6 md:p-10 selection:bg-blue-50 selection:text-oneui-blue">
+
+  <!-- ===================================================================== -->
+  <!-- MAIN DASHBOARD CONTAINER (Single Premium Card)                        -->
+  <!-- ===================================================================== -->
+  <main class="w-full max-w-[520px] mx-auto">
+    <section
+      aria-label="Application Launcher Dashboard"
+      class="w-full bg-white border border-oneui-border rounded-[28px] sm:rounded-[32px] shadow-[0_12px_36px_-12px_rgba(17,19,23,0.07),0_2px_6px_-1px_rgba(17,19,23,0.03)] p-5 sm:p-7 md:p-8"
+    >
+      <!-- =================================================================== -->
+      <!-- THREE PRIMARY LAUNCHER BUTTONS                                      -->
+      <!-- =================================================================== -->
+      <div class="flex flex-col gap-3.5 sm:gap-4" role="group" aria-label="Dashboard Actions">
+
+        <!-- Button 1: NOCK TRUST -->
+        <button
+          id="btn-nock-trust"
+          type="button"
+          data-link-key="nockTrust"
+          data-label="NOCK TRUST"
+          class="oneui-tile w-full min-h-[74px] sm:min-h-[82px] px-6 py-4 flex items-center justify-center bg-oneui-surface border border-oneui-border rounded-[20px] sm:rounded-[22px] text-center cursor-pointer hover:bg-white hover:border-[#D0D5DD] hover:shadow-[0_8px_24px_-8px_rgba(17,19,23,0.09)] focus:outline-none focus-visible:ring-2 focus-visible:ring-oneui-blue focus-visible:ring-offset-2"
+        >
+          <span class="text-[15.5px] sm:text-[16.5px] font-semibold tracking-[0.05em] text-oneui-ink">
+            NOCK TRUST
+          </span>
+        </button>
+
+        <!-- Button 2: QR CODE GENERATOR -->
+        <button
+          id="btn-qr-generator"
+          type="button"
+          data-link-key="qrGenerator"
+          data-label="QR CODE GENERATOR"
+          class="oneui-tile w-full min-h-[74px] sm:min-h-[82px] px-6 py-4 flex items-center justify-center bg-oneui-surface border border-oneui-border rounded-[20px] sm:rounded-[22px] text-center cursor-pointer hover:bg-white hover:border-[#D0D5DD] hover:shadow-[0_8px_24px_-8px_rgba(17,19,23,0.09)] focus:outline-none focus-visible:ring-2 focus-visible:ring-oneui-blue focus-visible:ring-offset-2"
+        >
+          <span class="text-[15.5px] sm:text-[16.5px] font-semibold tracking-[0.05em] text-oneui-ink">
+            QR Code Generator
+          </span>
+        </button>
+
+        <!-- Button 3: INVOICE GENERATOR -->
+        <button
+          id="btn-invoice-generator"
+          type="button"
+          data-link-key="invoiceGenerator"
+          data-label="INVOICE GENERATOR"
+          class="oneui-tile w-full min-h-[74px] sm:min-h-[82px] px-6 py-4 flex items-center justify-center bg-oneui-surface border border-oneui-border rounded-[20px] sm:rounded-[22px] text-center cursor-pointer hover:bg-white hover:border-[#D0D5DD] hover:shadow-[0_8px_24px_-8px_rgba(17,19,23,0.09)] focus:outline-none focus-visible:ring-2 focus-visible:ring-oneui-blue focus-visible:ring-offset-2"
+        >
+          <span class="text-[15.5px] sm:text-[16.5px] font-semibold tracking-[0.05em] text-oneui-ink">
+            Invoice Generator
+          </span>
+        </button>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal One UI Pill Toast for Non-Intrusive Feedback (Replaces alert()) -->
+  <div
+    id="oneui-toast"
+    role="status"
+    aria-live="polite"
+    class="oneui-toast fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-3 opacity-0 pointer-events-none z-50 max-w-[90vw] px-5 py-3 rounded-full bg-oneui-ink text-white text-[13.5px] font-medium shadow-[0_10px_28px_-6px_rgba(17,19,23,0.28)] text-center"
+  ></div>
+
+  <!-- ===================================================================== -->
+  <!-- VANILLA JAVASCRIPT                                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    /* =====================================================================
+     * 1. DASHBOARD LINK CONFIGURATION (EDIT YOUR URLS HERE)
+     * ---------------------------------------------------------------------
+     * Replace the placeholder strings below with your actual destination
+     * URLs (for example: "https://your-nock-trust-site.com").
+     * All three dashboard buttons automatically read from this object.
+     * ===================================================================== */
+    const DASHBOARD_LINKS = {
+      nockTrust: "https://fir-5faa5.web.app/",
+      qrGenerator: "https://nippan319.github.io/Qrcode1/",
+      invoiceGenerator: "https://biplab600922-star.github.io/invoice/",
+    };
+
+    // Set to true to open links in a new tab, or false to open in the current tab.
+    const OPEN_IN_NEW_TAB = true;
+
+    /* =====================================================================
+     * 2. DASHBOARD CONTROLLER LOGIC
+     * ===================================================================== */
+    (function initializeDashboard() {
+      const toastEl = document.getElementById("oneui-toast");
+      let toastTimer = null;
+
+      /**
+       * Displays a subtle Samsung One UI-style toast notification.
+       * @param {string} message - Message to display to the user.
+       */
+      function showToast(message) {
+        if (!toastEl) return;
+
+        toastEl.textContent = message;
+        toastEl.classList.remove("opacity-0", "translate-y-3");
+        toastEl.classList.add("opacity-100", "translate-y-0");
+
+        if (toastTimer) {
+          clearTimeout(toastTimer);
+        }
+
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("opacity-100", "translate-y-0");
+          toastEl.classList.add("opacity-0", "translate-y-3");
+        }, 3200);
+      }
+
+      /**
+       * Validates and normalizes a configured URL.
+       * Returns null if the link is still an unconfigured placeholder or invalid.
+       * @param {string} rawUrl - URL configured inside DASHBOARD_LINKS.
+       * @returns {string|null}
+       */
+      function resolveConfiguredUrl(rawUrl) {
+        if (typeof rawUrl !== "string") return null;
+
+        const trimmed = rawUrl.trim();
+        if (!trimmed || trimmed.toUpperCase().startsWith("YOUR_")) {
+          return null;
+        }
+
+        // Allow relative paths (e.g., "./invoice.html" or "/qr")
+        if (trimmed.startsWith("/") || trimmed.startsWith("./") || trimmed.startsWith("../")) {
+          return trimmed;
+        }
+
+        // Automatically prepend https:// if a bare domain was entered
+        const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+
+        try {
+          const parsed = new URL(candidate);
+          if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+            return parsed.href;
+          }
+          return null;
+        } catch (error) {
+          return null;
+        }
+      }
+
+      /**
+       * Handles click interaction for any configured launcher button.
+       * @param {HTMLElement} buttonEl - The clicked dashboard button element.
+       */
+      function handleLaunch(buttonEl) {
+        try {
+          const linkKey = buttonEl.getAttribute("data-link-key");
+          const label = buttonEl.getAttribute("data-label") || "Application";
+          const rawUrl = DASHBOARD_LINKS[linkKey];
+          const targetUrl = resolveConfiguredUrl(rawUrl);
+
+          if (!targetUrl) {
+            showToast(`Set the ${label} URL in DASHBOARD_LINKS to launch.`);
+            return;
+          }
+
+          if (OPEN_IN_NEW_TAB) {
+            const openedWindow = window.open(targetUrl, "_blank", "noopener,noreferrer");
+            if (!openedWindow) {
+              // Fallback if a strict browser blocks popups
+              window.location.href = targetUrl;
+            }
+          } else {
+            window.location.href = targetUrl;
+          }
+        } catch (err) {
+          showToast("Unable to open the configured link. Please verify the URL.");
+        }
+      }
+
+      // Bind all dashboard buttons automatically from DOM attributes
+      const actionButtons = document.querySelectorAll("button[data-link-key]");
+      actionButtons.forEach((buttonEl) => {
+        const linkKey = buttonEl.getAttribute("data-link-key");
+        const configuredUrl = resolveConfiguredUrl(DASHBOARD_LINKS[linkKey]);
+
+        // Set helpful native hover tooltip when a valid URL is configured
+        if (configuredUrl) {
+          buttonEl.setAttribute("title", configuredUrl);
+        }
+
+        buttonEl.addEventListener("click", () => handleLaunch(buttonEl));
+      });
+    })();
+  </script>
+</body>
+</html>
